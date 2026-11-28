@@ -9,7 +9,7 @@ const Header = styled('header', {
   top: 0,
   left: 0,
   right: 0,
-  zIndex: '$nav',
+  zIndex: 1000,
   backgroundColor: 'rgba(251, 251, 249, 0.94)',
   backdropFilter: 'blur(16px)',
   borderBottom: '1px solid $border',
@@ -132,24 +132,33 @@ const MobileToggle = styled('button', {
   display: 'none',
   alignItems: 'center',
   justifyContent: 'center',
-  size: '36px',
+  size: '40px',
   borderRadius: '$xs',
   border: '1px solid $border',
   backgroundColor: '$bgCard',
   color: '$textPrimary',
   cursor: 'pointer',
+  transition: 'all 0.15s ease',
+  WebkitTapHighlightColor: 'transparent',
+
+  '&:hover': {
+    borderColor: '$borderStrong',
+    backgroundColor: '$bgSecondary',
+  },
 
   '@tablet': {
     display: 'inline-flex',
   },
 });
 
+// Rendered OUTSIDE <Header> so backdrop-filter doesn't break fixed viewport positioning
 const MobileDrawer = styled(motion.div, {
   position: 'fixed',
   top: '64px',
   left: 0,
   right: 0,
   bottom: 0,
+  height: 'calc(100vh - 64px)',
   backgroundColor: '$bg',
   zIndex: 999,
   padding: '$6 $5',
@@ -158,9 +167,11 @@ const MobileDrawer = styled(motion.div, {
   justifyContent: 'space-between',
   borderTop: '1px solid $border',
   overflowY: 'auto',
+  boxShadow: '0 10px 30px rgba(0, 0, 0, 0.08)',
 
   '@mobile': {
     top: '58px',
+    height: 'calc(100vh - 58px)',
     padding: '$5 $4',
   },
 });
@@ -168,19 +179,24 @@ const MobileDrawer = styled(motion.div, {
 const MobileNavLinks = styled('div', {
   display: 'flex',
   flexDirection: 'column',
-  gap: '$4',
+  gap: '$3',
 });
 
 const MobileNavLink = styled('a', {
-  fontSize: '$xl',
+  fontSize: '$lg',
   fontWeight: '$semibold',
   color: '$textPrimary',
   textDecoration: 'none',
-  padding: '$2 0',
+  padding: '$3 0',
   borderBottom: '1px solid $borderLight',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
+  transition: 'color 0.15s ease',
+
+  '&:hover': {
+    color: '$accent',
+  },
 });
 
 const MobileDrawerFooter = styled('div', {
@@ -222,41 +238,43 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <Header>
-      <NavInner>
-        <BrandArea href="#home" onClick={() => setMobileOpen(false)}>
-          <BrandName>{BRAND.name}</BrandName>
-          <BrandRole>{BRAND.title}</BrandRole>
-        </BrandArea>
+    <>
+      <Header>
+        <NavInner>
+          <BrandArea href="#home" onClick={() => setMobileOpen(false)}>
+            <BrandName>{BRAND.name}</BrandName>
+            <BrandRole>{BRAND.title}</BrandRole>
+          </BrandArea>
 
-        <NavLinksGroup>
-          {NAV_LINKS.map((link) => (
-            <NavLink key={link.label} href={link.href}>
-              {link.label}
-            </NavLink>
-          ))}
-        </NavLinksGroup>
+          <NavLinksGroup>
+            {NAV_LINKS.map((link) => (
+              <NavLink key={link.label} href={link.href}>
+                {link.label}
+              </NavLink>
+            ))}
+          </NavLinksGroup>
 
-        <NavRight>
-          <ResumeLink
-            href={BRAND.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            download="Abdul_Ameen_Full_Stack_Python_Developer_Resume.pdf"
-          >
-            <FileText size={13} />
-            Resume
-            <ArrowUpRight size={13} />
-          </ResumeLink>
+          <NavRight>
+            <ResumeLink
+              href={BRAND.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              download="Abdul_Ameen_Full_Stack_Python_Developer_Resume.pdf"
+            >
+              <FileText size={13} />
+              Resume
+              <ArrowUpRight size={13} />
+            </ResumeLink>
 
-          <MobileToggle
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          >
-            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
-          </MobileToggle>
-        </NavRight>
-      </NavInner>
+            <MobileToggle
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            >
+              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+            </MobileToggle>
+          </NavRight>
+        </NavInner>
+      </Header>
 
       <AnimatePresence>
         {mobileOpen && (
@@ -264,7 +282,7 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.18 }}
           >
             <MobileNavLinks>
               {NAV_LINKS.map((link) => (
@@ -290,6 +308,7 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 download="Abdul_Ameen_Full_Stack_Python_Developer_Resume.pdf"
+                onClick={() => setMobileOpen(false)}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -303,6 +322,7 @@ export default function Navbar() {
                   padding: '12px 20px',
                   borderRadius: '6px',
                   textDecoration: 'none',
+                  minHeight: '44px',
                 }}
               >
                 <FileText size={15} />
@@ -312,6 +332,6 @@ export default function Navbar() {
           </MobileDrawer>
         )}
       </AnimatePresence>
-    </Header>
+    </>
   );
 }

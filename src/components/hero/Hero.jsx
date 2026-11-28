@@ -32,7 +32,7 @@ const HeroContainer = styled('div', {
   display: 'grid',
   gridTemplateColumns: '1.25fr 0.85fr',
   gap: '$12',
-  alignItems: 'start',
+  alignItems: 'center',
 
   '@tablet': {
     gridTemplateColumns: '1fr',
@@ -162,6 +162,7 @@ const ImageCol = styled('div', {
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
+  justifyContent: 'center',
   width: '100%',
 
   '@tablet': {
@@ -171,12 +172,16 @@ const ImageCol = styled('div', {
 
 const PhotoCard = styled('div', {
   width: '100%',
-  maxWidth: '380px',
+  maxWidth: '360px',
   backgroundColor: '$bgCard',
   border: '1px solid $border',
   borderRadius: '$md',
-  padding: '$3',
+  padding: '$6',
   boxShadow: '$card',
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  gap: '$4',
   transition: 'box-shadow 0.25s ease, border-color 0.25s ease',
 
   '&:hover': {
@@ -185,43 +190,74 @@ const PhotoCard = styled('div', {
   },
 
   '@tablet': {
-    maxWidth: '300px',
+    maxWidth: '320px',
     margin: '0 auto',
+    padding: '$5',
   },
 
   '@mobile': {
-    maxWidth: '240px',
-    padding: '$2',
+    maxWidth: '280px',
+    padding: '$4',
   },
 });
 
-const PhotoWrapper = styled('div', {
+const PhotoRingWrapper = styled('div', {
+  width: '230px',
+  height: '230px',
+  borderRadius: '$full',
+  padding: '6px',
+  backgroundColor: '$bgSecondary',
+  border: '1.5px solid $border',
+  boxShadow: '0 4px 16px rgba(0, 0, 0, 0.04)',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  position: 'relative',
+  transition: 'border-color 0.25s ease, transform 0.25s ease',
+
+  [`${PhotoCard}:hover &`]: {
+    borderColor: '$accent',
+    transform: 'scale(1.02)',
+  },
+
+  '@mobile': {
+    width: '180px',
+    height: '180px',
+    padding: '4px',
+  },
+});
+
+const PhotoCircle = styled('div', {
   width: '100%',
-  aspectRatio: '4 / 4.6',
-  borderRadius: '$xs',
+  height: '100%',
+  borderRadius: '$full',
   overflow: 'hidden',
-  backgroundColor: '$bgSubtle',
+  backgroundColor: '#FFFFFF',
+  position: 'relative',
 
   '& img': {
     width: '100%',
     height: '100%',
     objectFit: 'cover',
-    objectPosition: 'center top',
-    filter: 'grayscale(15%) contrast(102%)',
-    transition: 'filter 0.3s ease, transform 0.4s ease',
+    objectPosition: 'center 12%',
+    transform: 'scale(1.08)',
+    transition: 'transform 0.4s ease',
   },
 
   [`${PhotoCard}:hover & img`]: {
-    filter: 'grayscale(0%) contrast(100%)',
-    transform: 'scale(1.02)',
+    transform: 'scale(1.12)',
   },
 });
 
 const PhotoCaption = styled('div', {
-  pt: '$3',
+  width: '100%',
   display: 'flex',
   flexDirection: 'column',
-  gap: '4px',
+  alignItems: 'center',
+  textAlign: 'center',
+  gap: '6px',
+  pt: '$3',
+  borderTop: '1px solid $borderLight',
 
   '@mobile': {
     pt: '$2',
@@ -231,16 +267,21 @@ const PhotoCaption = styled('div', {
 const CaptionName = styled('div', {
   display: 'flex',
   alignItems: 'center',
-  justifyContent: 'space-between',
-  fontSize: '$sm',
+  justifyContent: 'center',
+  gap: '$2',
+  fontSize: '$base',
   fontWeight: '$bold',
   color: '$textPrimary',
 });
 
 const CaptionRole = styled('div', {
   fontFamily: '$mono',
-  fontSize: '0.72rem',
+  fontSize: '0.74rem',
   color: '$textMuted',
+});
+
+const StatusPillTag = styled('div', {
+  mt: '2px',
 });
 
 export default function Hero() {
@@ -323,19 +364,25 @@ export default function Hero() {
 
         <ImageCol>
           <PhotoCard>
-            <PhotoWrapper>
-              <img
-                src={BRAND.profileImage}
-                alt={`${BRAND.name} - ${BRAND.title}`}
-                loading="eager"
-              />
-            </PhotoWrapper>
+            <PhotoRingWrapper>
+              <PhotoCircle>
+                <img
+                  src={BRAND.profileImage}
+                  alt={`${BRAND.name} - ${BRAND.title}`}
+                  loading="eager"
+                />
+              </PhotoCircle>
+            </PhotoRingWrapper>
+
             <PhotoCaption>
               <CaptionName>
                 <span>{BRAND.name}</span>
-                <Badge variant="accent">Portfolio 2026</Badge>
+                <Badge variant="accent">Full-Stack</Badge>
               </CaptionName>
-              <CaptionRole>Full Stack Python Developer · B.Tech CSE</CaptionRole>
+              <CaptionRole>{BRAND.title} · B.Tech CSE</CaptionRole>
+              <StatusPillTag>
+                <Badge variant="status" hasDot>Available for Roles</Badge>
+              </StatusPillTag>
             </PhotoCaption>
           </PhotoCard>
         </ImageCol>
